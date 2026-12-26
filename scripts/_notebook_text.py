@@ -188,6 +188,7 @@ FILE_NOTES = {
     "scripts/35_fusion.py": "Radar + satellite photo: cross-validation of the rule, expert-label scores, the one-time final "
                             "test on 18 other floods, and the no-flood sites (D43-D47).",
     "scripts/36_publish_space.py": "Publishes `app/` as a Hugging Face Space (D48). Needs your own account; the notebook does not run it.",
+    "scripts/37_publish_model.py": "Publishes both models as a Hugging Face model page (D49). Needs your own account; the notebook does not run it.",
     "scripts/32_doc_figures.py": "Figures of docs/PROJECT_DOCUMENTATION.md: block diagrams (system, network, training "
                                  "step, inference, code layout) and charts read from results/tables and runs/ "
                                  "-> docs/figures/*.png.",

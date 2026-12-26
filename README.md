@@ -144,7 +144,7 @@ Figures: `results/figures/` (pipeline, curves, confusion, qualitative, reliabili
 ## Repository layout
 ```
 configs/        data.yaml, student_base.yaml (FULL), experiments/*.yaml (matrix + baselines), features/*, export.yaml
-scripts/        00_download … 21_build_notebook, 22-29 follow-up studies, 30_final_report, 31_build_demo, 32_doc_figures, 33_teacher_vs_student, 34_flood_chips + 35_fusion (radar + photo), 36_publish_space, run_matrix.py, sweep_kd.py, score_external.py
+scripts/        00_download … 21_build_notebook, 22-29 follow-up studies, 30_final_report, 31_build_demo, 32_doc_figures, 33_teacher_vs_student, 34_flood_chips + 35_fusion (radar + photo), 36_publish_space, 37_publish_model (Hugging Face model page), run_matrix.py, sweep_kd.py, score_external.py
 src/floodkd/    io, dataset, transforms, speckle, cloud, models, losses, metrics, uncertainty, evaluation, ensemble, semi, train_loop, viz
 app/            floodmap.py (torch-free inference), demo.py + ui_core.py + pages.py + cases.py (Gradio), cli.py (batch GeoTIFF), tiling.py (large scenes), model/, samples/
 notebooks/      FloodKD_Walkthrough.ipynb (the project explained step by step, with outputs),
@@ -239,6 +239,8 @@ docker build -t sar-flood-mapper . ; docker run --rm -p 7860:7860 sar-flood-mapp
 ```
 The app needs no GPU and no PyTorch. **Online copy:** <https://huggingface.co/spaces/AdithyaSNair/sar-flood-mapper>, on Hugging Face's
 free shared-GPU service (D48). `python scripts/36_publish_space.py --repo USER/sar-flood-mapper` publishes the current `app/` folder there again.
+**Models to download:** <https://huggingface.co/AdithyaSNair/sar-flood-mapper> holds both networks (ONNX and PyTorch weights) with the
+inference code (D49, `scripts/37_publish_model.py`).
 
 ## Citation and licences
 Code: MIT. Data: Sen1Floods11 (Bonafilia et al., CVPR-W 2020) — contains modified Copernicus Sentinel data; not
