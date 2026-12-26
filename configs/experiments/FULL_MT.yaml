@@ -1,0 +1,12 @@
+# Follow-up Tier 2: FULL_W4K_TTA + mean-teacher consistency (src/floodkd/semi.py). An EMA copy of the student labels
+# every chip; the student (input noise + dropout) must agree with it. The EMA student is validated and kept.
+# semi.weight was chosen on VALIDATION, seed 0, from {1, 3, 10} (results/tables/sweep_mt.csv): 1 (0.700) > 3 (0.692) > 10 (0.690).
+inherit: [FULL_W4K_TTA.yaml]
+run_id: FULL_MT
+semi:
+  mode: mean_teacher
+  weight: 1.0
+  ema_decay: 0.99
+  rampup_epochs: 10
+  input_noise: 0.1
+  eval_ema: true

@@ -1,0 +1,7 @@
+# Follow-up: FULL trained on whole 512x512 chips (no random crop, flips/rotations only) instead of 256x256 crops.
+# Batch 8 (4 hand + 4 weak) to fit 8 GB next to another run; steps/epoch double, so each epoch sees 4x the pixels.
+inherit: [student_base.yaml]
+run_id: FULL_CROP512
+train:
+  crop: 512
+  batch_size: 8

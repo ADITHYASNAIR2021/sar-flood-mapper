@@ -1,0 +1,20 @@
+{
+  "input": "new_trinidad_2025_flood.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 7.9072000000000005,
+  "observed_km2": 26.2144,
+  "water_pct_of_observed": 30.16357421875,
+  "unsure_below": 0.8,
+  "unsure_km2": 2.0276,
+  "unsure_pct": 7.73468017578125,
+  "confident_water_km2": 6.9568,
+  "mean_uncertainty": 0.22504226863384247,
+  "optical_used_pct": 84.84344482421875,
+  "centre_lat_lon": [
+    -14.77956,
+    -65.11821
+  ],
+  "inference_ms": 522.9915999807417,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

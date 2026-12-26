@@ -1,0 +1,7 @@
+# Follow-up: FULL + hard-negative chips (sand deserts, melting snow; label 0) from scripts/28_fetch_negatives.py,
+# added to the hand-labelled training chips. Motivated by the no-flood stress tests (27_stress_test.py: dunes ~100 %
+# false water). The stress-test sites themselves are not among the negatives.
+inherit: [student_base.yaml]
+run_id: FULL_NEG
+train:
+  negatives: true

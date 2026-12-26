@@ -1,0 +1,5 @@
+# Follow-up Tier 3: NO_F3 (no distillation) with the same auxiliary inputs as FULL_AUX, for a fair KD comparison.
+inherit: [NO_F3.yaml]
+run_id: NO_F3_AUX
+features:
+  aux: [occ, hand, slope]

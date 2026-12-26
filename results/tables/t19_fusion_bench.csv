@@ -1,0 +1,10 @@
+split,input,iou,f1,precision,recall,accuracy,radar_run,optical_run
+valid,radar,0.7256,0.841,0.8566,0.8259,0.9656,FULL_seed0,OPTICAL_seed0
+valid,optical,0.835,0.9101,0.919,0.9013,0.9804,FULL_seed0,OPTICAL_seed0
+valid,radar + optical,0.835,0.9101,0.919,0.9013,0.9804,FULL_seed0,OPTICAL_seed0
+test,radar,0.692,0.818,0.8419,0.7954,0.9565,FULL_seed0,OPTICAL_seed0
+test,optical,0.8282,0.906,0.9292,0.884,0.9774,FULL_seed0,OPTICAL_seed0
+test,radar + optical,0.8282,0.906,0.9292,0.884,0.9774,FULL_seed0,OPTICAL_seed0
+bolivia,radar,0.6979,0.8221,0.8082,0.8364,0.9421,FULL_seed0,OPTICAL_seed0
+bolivia,optical,0.7671,0.8682,0.9236,0.8191,0.9602,FULL_seed0,OPTICAL_seed0
+bolivia,radar + optical,0.7673,0.8683,0.9236,0.8193,0.9602,FULL_seed0,OPTICAL_seed0

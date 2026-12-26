@@ -1,0 +1,22 @@
+{
+  "input": "new_pakistan_sindh_2022_flood.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 26.1689,
+  "observed_km2": 26.2144,
+  "water_pct_of_observed": 99.82643127441406,
+  "unsure_below": 0.8,
+  "unsure_km2": 0.1429,
+  "unsure_pct": 0.5451202392578125,
+  "confident_water_km2": 26.063000000000002,
+  "mean_uncertainty": 0.11852709949016571,
+  "before_water_km2": 0.031200000000000002,
+  "new_flood_km2": 26.137700000000002,
+  "receded_km2": 0.0,
+  "centre_lat_lon": [
+    26.73775,
+    67.62293
+  ],
+  "inference_ms": 385.7863000012003,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

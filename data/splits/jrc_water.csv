@@ -1,0 +1,29 @@
+chip_id,site,kind,s1_date,lon,lat,vv_median_db,water_pct,ignored_pct
+JRC_lake_powell_0,lake_powell,desert canyon reservoir,2024-01-12,-110.9,37.15,-15.26,16.48,7.44
+JRC_lake_powell_1,lake_powell,desert canyon reservoir,2024-01-12,-110.9,37.15,-14.99,15.12,10.2
+JRC_lake_powell_2,lake_powell,desert canyon reservoir,2024-01-12,-110.9,37.15,-16.08,12.99,8.87
+JRC_lake_powell_3,lake_powell,desert canyon reservoir,2024-01-12,-110.9,37.15,-15.35,17.57,7.06
+JRC_oman_coast_0,oman_coast,desert coast + mountains,2024-01-02,58.4,23.65,-23.52,89.7,1.4
+JRC_oman_coast_1,oman_coast,desert coast + mountains,2024-01-02,58.4,23.65,-15.74,49.27,1.62
+JRC_oman_coast_2,oman_coast,desert coast + mountains,2024-01-02,58.4,23.65,-10.9,31.38,1.72
+JRC_oman_coast_3,oman_coast,desert coast + mountains,2024-01-02,58.4,23.65,-19.51,50.77,4.92
+JRC_caspian_turkmen_0,caspian_turkmen,desert sea coast,2024-01-02,53.0,40.0,-16.48,67.61,3.81
+JRC_caspian_turkmen_1,caspian_turkmen,desert sea coast,2024-01-02,53.0,40.0,-17.57,48.85,20.03
+JRC_caspian_turkmen_2,caspian_turkmen,desert sea coast,2024-01-02,53.0,40.0,-18.43,45.43,7.39
+JRC_caspian_turkmen_3,caspian_turkmen,desert sea coast,2024-01-02,53.0,40.0,-14.63,15.68,5.61
+JRC_agadir_coast_0,agadir_coast,arid coast + city,2024-01-02,-9.65,30.4,-12.41,27.87,1.62
+JRC_agadir_coast_1,agadir_coast,arid coast + city,2024-01-02,-9.65,30.4,-16.0,49.66,1.21
+JRC_agadir_coast_2,agadir_coast,arid coast + city,2024-01-02,-9.65,30.4,-16.34,65.82,1.46
+JRC_agadir_coast_3,agadir_coast,arid coast + city,2024-01-02,-9.65,30.4,-18.38,64.08,1.41
+JRC_jeddah_coast_0,jeddah_coast,desert coast + city,2024-01-11,39.15,21.5,-15.82,52.83,4.5
+JRC_jeddah_coast_1,jeddah_coast,desert coast + city,2024-01-11,39.15,21.5,-12.92,40.34,12.61
+JRC_jeddah_coast_2,jeddah_coast,desert coast + city,2024-01-11,39.15,21.5,-10.3,19.33,10.1
+JRC_jeddah_coast_3,jeddah_coast,desert coast + city,2024-01-11,39.15,21.5,-8.69,17.91,0.97
+JRC_balkhash_0,balkhash,steppe lake,2024-07-05,74.8,46.4,-15.1,15.57,5.72
+JRC_balkhash_1,balkhash,steppe lake,2024-07-05,74.8,46.4,-17.4,84.53,4.99
+JRC_balkhash_2,balkhash,steppe lake,2024-07-05,74.8,46.4,-17.09,82.68,6.74
+JRC_balkhash_3,balkhash,steppe lake,2024-07-05,74.8,46.4,-15.36,14.09,11.23
+JRC_finland_lakes_0,finland_lakes,boreal lakes,2024-07-02,27.0,62.0,-12.99,40.33,5.61
+JRC_finland_lakes_1,finland_lakes,boreal lakes,2024-07-02,27.0,62.0,-12.78,39.42,7.88
+JRC_finland_lakes_2,finland_lakes,boreal lakes,2024-07-02,27.0,62.0,-10.11,11.18,7.3
+JRC_finland_lakes_3,finland_lakes,boreal lakes,2024-07-02,27.0,62.0,-9.7,13.44,4.52

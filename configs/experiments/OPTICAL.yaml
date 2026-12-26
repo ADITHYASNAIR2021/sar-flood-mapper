@@ -1,0 +1,11 @@
+# Optical student (docs/DEVIATIONS.md D43): the same small U-Net on the 6 optical bands, distilled from the same teacher.
+# Used beside the radar student wherever a clear image exists.
+inherit: [FULL.yaml]
+run_id: OPTICAL
+paths:
+  processed: data/processed_s2
+  stats: data/stats_s2.json
+features:
+  sensor: s2
+train:
+  flood_chips: true

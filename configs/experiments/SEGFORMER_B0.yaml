@@ -1,0 +1,9 @@
+inherit: [student_base.yaml]
+# Supervised SegFormer-B0 baseline (nvidia/mit-b0), F3 off
+run_id: SEGFORMER_B0
+model:
+  arch: segformer
+  encoder: mit-b0
+features:
+  f3: 'off'
+

@@ -1,0 +1,6 @@
+# Training-budget study (docs/DEVIATIONS.md D36): FULL_WEAK4K with 8 x the optimiser steps per epoch, so the student sees
+# the teacher-labelled weak chips many more times. Everything else is frozen. Chosen on validation only.
+inherit: [FULL_WEAK4K.yaml]
+run_id: FULL_WEAK4K_S8
+train:
+  steps_mult: 8

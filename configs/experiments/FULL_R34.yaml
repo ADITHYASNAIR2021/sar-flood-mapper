@@ -1,0 +1,5 @@
+inherit: [student_base.yaml]
+run_id: FULL_R34
+model:
+  encoder: resnet34
+

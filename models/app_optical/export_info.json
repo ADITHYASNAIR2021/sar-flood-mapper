@@ -1,0 +1,18 @@
+{
+  "run": "OPTICAL_seed0",
+  "temperature_folded": 0.8429240979037809,
+  "opset": 17,
+  "max_abs_diff": 5.0187110900878906e-05,
+  "stats_version": null,
+  "features": {
+    "f1": true,
+    "f1_speckle": false,
+    "f2": true,
+    "f3": "weighted",
+    "f4": true,
+    "f5": true,
+    "sensor": "s2"
+  },
+  "encoder": "tu-mobilenetv3_large_100",
+  "fp16": true
+}

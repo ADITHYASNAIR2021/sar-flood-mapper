@@ -1,0 +1,7 @@
+# FULL distilled on all 3,993 leakage-safe weak chips instead of the 1,000-chip subset (docs/DEVIATIONS.md D22).
+# Same frozen hyper-parameters and the same number of steps per epoch (set by the hand chips), so the comparison
+# isolates the size / diversity of the distillation set. Not tuned on test.
+inherit: [student_base.yaml]
+run_id: FULL_WEAK4K
+paths:
+  weak_selected: data/splits/weak_pool_after_filter.csv

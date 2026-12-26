@@ -1,0 +1,6 @@
+# FULL with the label-calibrated cloud term (docs/DEVIATIONS.md D10)
+inherit: [student_base.yaml]
+run_id: FULL_CLOUDCAL
+kd:
+  cloud_calibration: label
+

@@ -1,0 +1,15 @@
+Setting,Value
+Student,"U-Net, tu-mobilenetv3_large_100"
+Input,"VV, VH, VV−VH (dB), train-split clip + z-score"
+Optimiser,"AdamW, lr enc 0.0003 / dec 0.001, wd 0.0001"
+Schedule,3-epoch warm-up + cosine to 1e-06
+Epochs / patience,80 / 15
+Batch / crop,16 (half weak when KD) / 256
+KD λ / τ / γ,2.0 / 2.0 / 1.0
+Cloud term,none
+Focal α / γ,0.75 / 2.0
+Dropout (F5) / MC samples,0.1 / 20
+Weak chips,"1000 (leakage-filtered, stratified)"
+GPU,NVIDIA GeForce RTX 5070 Laptop GPU
+PyTorch / CUDA,2.11.0+cu128 / 12.8
+smp / timm,0.6.0 / 1.0.32

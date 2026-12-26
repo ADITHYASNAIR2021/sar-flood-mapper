@@ -1,0 +1,20 @@
+{
+  "input": "new_rufiji_2024_flood.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 10.5805,
+  "observed_km2": 26.2144,
+  "water_pct_of_observed": 40.36140441894531,
+  "unsure_below": 0.8,
+  "unsure_km2": 0.9307000000000001,
+  "unsure_pct": 3.5503387451171875,
+  "confident_water_km2": 10.081100000000001,
+  "mean_uncertainty": 0.12675289809703827,
+  "optical_used_pct": 85.6231689453125,
+  "centre_lat_lon": [
+    -8.0542,
+    39.00808
+  ],
+  "inference_ms": 681.4714000211097,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

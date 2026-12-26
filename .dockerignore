@@ -1,0 +1,13 @@
+.venv/
+.venv-teacher/
+data/
+runs/
+models/
+results/
+docs/
+tests/
+scripts/
+src/
+**/__pycache__
+*.pt
+.git

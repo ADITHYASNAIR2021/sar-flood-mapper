@@ -1,0 +1,50 @@
+{
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+    "logical_cores": 32,
+    "ram_gb": null,
+    "os": "Windows-10-10.0.26300-SP0",
+    "onnxruntime": "1.32.0"
+  },
+  "rows": [
+    {
+      "precision": "FP32",
+      "file_mb": 25.504323959350586,
+      "test_water_iou": 0.7016850148220022,
+      "test_ece": 0.01444927190196885,
+      "bolivia_water_iou": 0.6760823273941703,
+      "bolivia_ece": 0.033756143299426805,
+      "lat_med_ms_1thr": 238.78350004088134,
+      "lat_p90_ms_1thr": 247.5864799809642,
+      "lat_med_ms_allthr": 37.85904997494072,
+      "lat_p90_ms_allthr": 38.59205999178812,
+      "params": 6672633
+    },
+    {
+      "precision": "FP16",
+      "file_mb": 12.79513931274414,
+      "test_water_iou": 0.7017625104613557,
+      "test_ece": 0.014413837175955247,
+      "bolivia_water_iou": 0.6760447524287084,
+      "bolivia_ece": 0.03375582583076525,
+      "lat_med_ms_1thr": 244.8327000020072,
+      "lat_p90_ms_1thr": 256.56068007228896,
+      "lat_med_ms_allthr": 40.526799974031746,
+      "lat_p90_ms_allthr": 41.752550075761974,
+      "params": 6672633
+    },
+    {
+      "precision": "INT8",
+      "file_mb": 6.885331153869629,
+      "test_water_iou": 0.7058733731021444,
+      "test_ece": 0.012738088475679836,
+      "bolivia_water_iou": 0.688087687285451,
+      "bolivia_ece": 0.030006518470425018,
+      "lat_med_ms_1thr": 149.7389999567531,
+      "lat_p90_ms_1thr": 180.2273399895057,
+      "lat_med_ms_allthr": 71.75974996061996,
+      "lat_p90_ms_allthr": 73.87046995572746,
+      "params": 6672633
+    }
+  ]
+}

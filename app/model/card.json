@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "test": {
+      "water_iou": 0.7006970558464242,
+      "f1": 0.824011605638598,
+      "ece": 0.014407512450235496,
+      "accuracy": 0.9587356832402179
+    },
+    "bolivia": {
+      "water_iou": 0.7116112363042971,
+      "f1": 0.8315103584395773,
+      "ece": 0.01763234393289969,
+      "accuracy": 0.9474404429347615
+    }
+  },
+  "metrics_photo": {
+    "test": {
+      "water_iou": 0.8284596136373792,
+      "f1": 0.9061831144187137,
+      "ece": 0.006803654238423485,
+      "accuracy": 0.977466106246838
+    },
+    "bolivia": {
+      "water_iou": 0.7680017554609742,
+      "f1": 0.8687794037407296,
+      "ece": 0.016316547132323993,
+      "accuracy": 0.9603212537449981
+    }
+  },
+  "teacher": {
+    "test": {
+      "water_iou": 0.8134520394964276,
+      "f1": 0.8971310205946367,
+      "accuracy": 0.9753731652465161
+    },
+    "bolivia": {
+      "water_iou": 0.6772487795654566,
+      "f1": 0.8075710506594245,
+      "accuracy": 0.9468173092378862
+    }
+  },
+  "false_water_pct": {
+    "Grand Erg Oriental, Algeria": {
+      "radar": 99.99,
+      "both": 0.0
+    },
+    "Taklamakan, China": {
+      "radar": 100.0,
+      "both": 0.0
+    },
+    "Khumbu / Everest, Nepal": {
+      "radar": 1.147,
+      "both": 9.99
+    },
+    "Aletsch, Swiss Alps": {
+      "radar": 21.258,
+      "both": 21.25
+    },
+    "New Delhi, India": {
+      "radar": 3.084,
+      "both": 0.11
+    }
+  },
+  "final_floods": {
+    "n": 18,
+    "n_over_75": 14,
+    "both": {
+      "iou": 0.7883666666666667,
+      "accuracy": 0.9551055555555555
+    },
+    "radar": {
+      "iou": 0.46713333333333334,
+      "accuracy": 0.8538666666666667
+    },
+    "teacher": {
+      "iou": 0.7251444444444445,
+      "accuracy": 0.9405888888888888
+    },
+    "threshold": {
+      "iou": 0.29574999999999996,
+      "accuracy": 0.8327
+    }
+  },
+  "optical_run": "OPTICAL_seed0",
+  "optical_precision": "FP16",
+  "run": "FULL_seed0",
+  "temperature": 1.034660443132438,
+  "quantization": "Percentile99.9",
+  "note": "run FULL_seed0, INT8 Percentile99.9, scored through app/floodmap.py"
+}

@@ -1,0 +1,5 @@
+inherit: [student_base.yaml]
+run_id: NO_F5
+features:
+  f5: false
+

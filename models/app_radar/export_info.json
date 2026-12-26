@@ -1,0 +1,17 @@
+{
+  "run": "FULL_seed0",
+  "temperature_folded": 1.034660443132438,
+  "opset": 17,
+  "max_abs_diff": 6.723403930664062e-05,
+  "stats_version": 1,
+  "features": {
+    "f1": true,
+    "f1_speckle": false,
+    "f2": true,
+    "f3": "weighted",
+    "f4": true,
+    "f5": true
+  },
+  "encoder": "tu-mobilenetv3_large_100",
+  "fp16": true
+}

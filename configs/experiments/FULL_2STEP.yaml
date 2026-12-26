@@ -1,0 +1,9 @@
+# Follow-up Tier 2, two-step distillation: the teacher is the D4-averaged ensemble of the three FULL_R34 SAR students
+# (scripts/23_sar_teacher.py -> data/teacher_sar), i.e. SAR -> SAR distillation on all 3,993 weak chips. The SAR
+# teacher sees through cloud, so weights are uniform over valid SAR pixels.
+inherit: [FULL_WEAK4K.yaml]
+run_id: FULL_2STEP
+paths:
+  teacher: data/teacher_sar
+features:
+  f3: uniform

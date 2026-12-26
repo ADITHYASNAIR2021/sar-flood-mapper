@@ -1,0 +1,51 @@
+{
+  "fp32_valid_iou": 0.8347242263825946,
+  "attempts": [
+    {
+      "variant": "MinMax",
+      "valid_water_iou": 0.7981014521193093,
+      "drop": 0.03662277426328531,
+      "excluded": []
+    },
+    {
+      "variant": "Percentile99.999",
+      "valid_water_iou": 0.7418509552567117,
+      "drop": 0.09287327112588284,
+      "excluded": []
+    },
+    {
+      "variant": "Percentile99.99",
+      "valid_water_iou": 0.8067008220634571,
+      "drop": 0.028023404319137524,
+      "excluded": []
+    },
+    {
+      "variant": "Percentile99.9",
+      "valid_water_iou": 0.8054557536898117,
+      "drop": 0.029268472692782876,
+      "excluded": []
+    },
+    {
+      "variant": "Entropy",
+      "valid_water_iou": 0.7099886352301046,
+      "drop": 0.12473559115249,
+      "excluded": []
+    },
+    {
+      "variant": "Percentile99.99+keep_first_last",
+      "valid_water_iou": 0.8100857396557699,
+      "drop": 0.02463848672682467,
+      "excluded": [
+        "/m/encoder/model/conv_stem/Conv",
+        "/m/segmentation_head/segmentation_head.0/Conv"
+      ]
+    }
+  ],
+  "chosen": "Percentile99.99+keep_first_last",
+  "calib_chips": 64,
+  "calib_split": "train",
+  "format": "QDQ",
+  "per_channel": true,
+  "activations": "QUInt8",
+  "weights": "QInt8"
+}

@@ -1,0 +1,8 @@
+# Follow-up: FULL + hard negatives (deserts, melting snow) + JRC-labelled water chips (coasts, desert lakes) from
+# the same web radar source (scripts/28_fetch_negatives.py --kind all). FULL_NEG alone fixed dune / snow false alarms
+# but learned "big dark area from this source = land" and missed the sea and real floods (DEVIATIONS D32).
+inherit: [student_base.yaml]
+run_id: FULL_NEGJRC
+train:
+  negatives: true
+  jrc_water: true

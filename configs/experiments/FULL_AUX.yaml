@@ -1,0 +1,6 @@
+# Follow-up Tier 3: FULL + static auxiliary inputs (scripts/26_fetch_aux.py): JRC permanent-water occurrence, height above
+# local low ground (HAND proxy) and slope from Copernicus DEM GLO-30 -> 6 input channels. Date-independent, no labels.
+inherit: [student_base.yaml]
+run_id: FULL_AUX
+features:
+  aux: [occ, hand, slope]

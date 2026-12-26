@@ -1,0 +1,6 @@
+site,place,challenge,s1_date,valid_km2,dry_land_km2,perm_water_km2,student_water_km2,student_false_alarm_pct_of_dry_land,threshold_false_alarm_pct_of_dry_land,student_perm_water_recall,mean_unc_false_alarm,mean_unc_dry_land,false_alarm_share_flagged_uncertain
+sahara_dunes,"Grand Erg Oriental, Algeria","dry sand dunes (radar-dark, water look-alike)",2024-01-09,943.7,943.7,0.0,903.14,95.7,83.561,,0.505,0.516,0.154
+taklamakan_dunes,"Taklamakan, China",dry sand dunes,2024-04-03,943.7,943.7,0.0,943.72,100.0,95.734,,0.153,0.153,0.0
+himalaya_khumbu,"Khumbu / Everest, Nepal","steep terrain, radar shadow, glaciers",2023-11-08,943.7,933.1,4.5,30.32,2.872,3.245,0.495,0.711,0.178,0.519
+alps_wet_snow,"Aletsch, Swiss Alps","melting (wet) snow, glaciers",2024-05-22,943.7,941.9,0.41,170.73,18.082,16.743,,0.63,0.328,0.402
+delhi_city,"New Delhi, India","dense city, dry season",2024-04-01,943.7,926.3,0.0,14.25,0.648,0.595,,0.776,0.15,0.668

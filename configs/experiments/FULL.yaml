@@ -1,0 +1,3 @@
+inherit: [student_base.yaml]
+run_id: FULL
+

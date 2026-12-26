@@ -1,0 +1,6 @@
+# Follow-up: NO_F3 (no distillation) with the same 512x512 training as FULL_CROP512, to keep the KD comparison fair.
+inherit: [NO_F3.yaml]
+run_id: NO_F3_CROP512
+train:
+  crop: 512
+  batch_size: 8

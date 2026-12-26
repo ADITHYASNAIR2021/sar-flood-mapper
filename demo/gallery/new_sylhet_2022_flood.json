@@ -1,0 +1,22 @@
+{
+  "input": "new_sylhet_2022_flood.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 19.633300000000002,
+  "observed_km2": 26.2144,
+  "water_pct_of_observed": 74.89509582519531,
+  "unsure_below": 0.8,
+  "unsure_km2": 2.1541,
+  "unsure_pct": 8.217239379882812,
+  "confident_water_km2": 18.544,
+  "mean_uncertainty": 0.2510524392127991,
+  "before_water_km2": 6.845400000000001,
+  "new_flood_km2": 12.8237,
+  "receded_km2": 0.0358,
+  "centre_lat_lon": [
+    25.03074,
+    91.53635
+  ],
+  "inference_ms": 369.45270001888275,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

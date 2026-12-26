@@ -1,0 +1,6 @@
+# Training-budget study (docs/DEVIATIONS.md D36): FULL with 4 x the optimiser steps per epoch, so the student sees
+# the teacher-labelled weak chips many more times. Everything else is frozen. Chosen on validation only.
+inherit: [FULL.yaml]
+run_id: FULL_S4
+train:
+  steps_mult: 4

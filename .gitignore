@@ -1,0 +1,38 @@
+# --- data: only splits and statistics are kept (raw data is never committed; see docs/DATA_CARD.md) ---
+data/*
+!data/splits/
+!data/stats.json
+!data/stats_s2.json
+!data/cloud_calibration.json
+# --- training runs and downloaded maps: re-creatable, metrics are in results/ ---
+runs/*
+!runs/.gitkeep
+results/external/
+# --- model files: the final models are in app/model/ ---
+models/**/*.onnx
+models/**/*.npz
+models/prithvi_sen1floods11/
+*.pt
+*.part
+*.tmp
+# --- LaTeX build files ---
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+# --- environments / caches ---
+.venv/
+.venv-teacher/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.gradio/
+flood_outputs/
+# --- secrets ---
+.env
+*.key
+kaggle.json
+wandb/

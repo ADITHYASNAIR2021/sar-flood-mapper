@@ -1,0 +1,7 @@
+# Runtime requirements for the deployable app (CPU only, no PyTorch needed).
+onnxruntime==1.32.0
+numpy==2.4.6
+scipy==1.17.1
+rasterio==1.4.4
+matplotlib==3.11.2
+gradio==6.34.0

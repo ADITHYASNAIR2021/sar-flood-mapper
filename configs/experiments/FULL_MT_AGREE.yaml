@@ -1,0 +1,8 @@
+# Follow-up Tier 2: FULL_MT with KD weights = teacher / EMA-student agreement (1 - |p_t - p_ema|) instead of
+# confidence x cloud (which did not beat uniform weights).
+inherit: [FULL_MT.yaml]
+run_id: FULL_MT_AGREE
+features:
+  f3: uniform
+kd:
+  agree: true

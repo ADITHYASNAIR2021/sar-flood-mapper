@@ -1,0 +1,19 @@
+{
+  "input": "USA_430764_S1Hand.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 0.8440536458268302,
+  "observed_km2": 20.056526371612453,
+  "water_pct_of_observed": 4.2083740234375,
+  "unsure_below": 0.8,
+  "unsure_km2": 0.6748909726104486,
+  "unsure_pct": 3.3649444580078125,
+  "confident_water_km2": 0.5292932488968466,
+  "mean_uncertainty": 0.16679182648658752,
+  "centre_lat_lon": [
+    39.62361,
+    -95.00008
+  ],
+  "inference_ms": 422.20410000300035,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

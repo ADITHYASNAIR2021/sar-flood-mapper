@@ -1,0 +1,19 @@
+{
+  "input": "India_900498_S1Hand.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 11.596172683987655,
+  "observed_km2": 23.253196246213616,
+  "water_pct_of_observed": 49.86915588378906,
+  "unsure_below": 0.8,
+  "unsure_km2": 1.491822259784014,
+  "unsure_pct": 6.415557861328125,
+  "confident_water_km2": 10.795708653051102,
+  "mean_uncertainty": 0.2586265802383423,
+  "centre_lat_lon": [
+    26.74536,
+    93.75824
+  ],
+  "inference_ms": 398.7957999925129,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

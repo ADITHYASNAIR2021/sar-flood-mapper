@@ -1,0 +1,22 @@
+{
+  "input": "new_porto_alegre_2024_flood.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 24.285500000000003,
+  "observed_km2": 26.2144,
+  "water_pct_of_observed": 92.64183044433594,
+  "unsure_below": 0.8,
+  "unsure_km2": 0.796,
+  "unsure_pct": 3.0364990234375,
+  "confident_water_km2": 23.836000000000002,
+  "mean_uncertainty": 0.168900728225708,
+  "before_water_km2": 0.10830000000000001,
+  "new_flood_km2": 24.177200000000003,
+  "receded_km2": 0.0,
+  "centre_lat_lon": [
+    -29.8759,
+    -51.3293
+  ],
+  "inference_ms": 359.20700000133365,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

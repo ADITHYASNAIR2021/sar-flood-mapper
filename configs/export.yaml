@@ -1,0 +1,14 @@
+# ONNX / INT8 settings (spec Section 15)
+inherit: [data.yaml]
+export:
+  run: FULL_WEAK4K_S8_seed0  # compression study and first app model (D37); app models: see D45 (overridden by --run)
+  opset: 17
+  input_size: 512
+  fold_temperature: true     # divide logits by T inside the graph
+  calib_chips: 64            # TRAIN chips only
+  calib_method: MinMax       # MinMax | Percentile | Entropy
+  per_channel: true
+  exclude_first_last: false
+bench:
+  warmup: 10
+  runs: 100

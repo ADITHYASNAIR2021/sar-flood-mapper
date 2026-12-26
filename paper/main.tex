@@ -1,0 +1,257 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../results/figures/}}
+
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}
+\renewcommand{\dblfloatpagefraction}{0.75}\setcounter{dbltopnumber}{4}
+\begin{document}
+\title{Distilling an Optical Foundation Model into a Calibrated INT8 SAR Flood Segmenter: When Does Cross-Modal Distillation Help?}
+\author{\IEEEauthorblockN{Adithya S Nair, Athul Gireesh}\IEEEauthorblockA{M.Tech Deep Learning (26AI635 / 26AM644)}}
+\maketitle
+
+\begin{abstract}
+Optical satellites cannot observe flood water under the clouds that accompany floods, while radar (Sentinel-1 SAR)
+can, but SAR-only models are less accurate. We distil a 300\,M-parameter optical foundation model
+(Prithvi-EO-2.0, fine-tuned on Sen1Floods11) into a 6.7\,M-parameter MobileNetV3 U-Net that sees only SAR. Each
+pixel of the teacher's soft label can be weighted by its reliability, the product of teacher confidence and the
+probability that the optical pixel is cloud-free; we test whether this weighting matters. The student is calibrated with temperature scaling, produces
+MC-dropout uncertainty maps computed exactly in a single network pass, and is quantised to INT8 for CPU
+inference. Over three seeds, distillation improves water IoU
+over the identical student trained on hand labels only by 1.0 points on the test split (0.679 vs.\ 0.668, not
+significant) and 2.4 points on the unseen Bolivia event; the gain grows to 9.7 points on Bolivia when only 25\,\% of the
+hand labels are available. A follow-up study shows why the full-label gain is small: training was too short. With four
+times more optimiser steps the distilled student improves significantly (up to 0.701), while the student without a
+teacher does not. Distilled students have half the raw calibration error (ECE 1.8\,\% vs.\ 3.7\,\%), and the
+reliability weighting brings no measurable benefit over uniform weights. The deployed INT8 model (6.9\,MB, 150\,ms per
+$512^2$ chip on one CPU core, 0.13-point validation loss) scores 0.706 on test. On 16 floods from 2021--2026 it reaches a mean IoU of 0.621 against an
+optical reference (optical teacher 0.758, radar threshold 0.447); there, too, distillation helps only with longer training
+(+4.3 points). It maps dry sand dunes as water; we report this failure and a data-side fix. Where a clear
+Sentinel-2 image exists, a second small network distilled from the same teacher lifts the mean IoU on 18 further floods, scored once,
+from 0.467 (radar only) to 0.788, against a reference computed from that image.
+\end{abstract}
+
+\section{Introduction}
+Floods affect a growing share of the world population~\cite{tellman2021satellite}, and rapid mapping of their extent guides relief. Sentinel-2 optical
+imagery gives accurate water maps but is blocked by cloud cover, which is typical during flood events; Sentinel-1
+synthetic aperture radar (SAR) images the surface regardless of cloud and daylight, yet SAR-only segmentation remains
+markedly less accurate than optical models on the Sen1Floods11 benchmark~\cite{bonafilia2020sen1floods11}.
+Cross-modal knowledge distillation~\cite{hinton2015distilling} can transfer optical knowledge into a SAR model
+using paired, unlabelled imagery~\cite{garg2023crossmodal,zhu2025efficient}, and recent work distils geospatial
+foundation models into smaller networks~\cite{said2026generalised,schmalstieg2026distilling}. The two closest works are
+Garg et al.~\cite{garg2023crossmodal}, who distil a multispectral CNN teacher into a SAR student on the same benchmark, and
+Schmalstieg et al.~\cite{schmalstieg2026distilling}, who distil the same Prithvi teacher into compact \emph{optical}
+students. We do not claim a new distillation method. We study when it pays off for a small SAR student: (i) the optical
+teacher is itself unreliable under clouds and near class boundaries, so does it help to weight its pixels by reliability?
+(ii) how do the number of hand labels, the number of teacher-labelled chips and the training length change the gain? and
+(iii) can the result be calibrated, give an uncertainty map and run on a CPU?
+
+\textbf{Contributions.} (1) A controlled three-seed study of optical-to-SAR distillation from a 300\,M foundation model into
+a 6.7\,M CNN. Confidence/cloud weighting, a natural idea, does not help; distillation helps most when labels are scarce
+and the event is unseen; and with all labels its gain becomes significant only when training is long enough.
+(2) Calibrated uncertainty: temperature scaling plus an \emph{exact single-pass} MC-dropout that exploits a dropout layer
+placed before a linear head. (3) An INT8 CPU deployment, including a diagnosis of why min--max calibration fails on
+MobileNetV3 and a percentile fix. (4) Tests outside the benchmark: an unseen event (Bolivia), 16 recent floods, and
+five sites without floods that expose look-alike failures.
+
+\section{Related Work}
+\textbf{SAR flood mapping.} Calm water reflects radar away from the sensor and looks dark, so operational chains threshold
+the backscatter~\cite{otsu1979threshold,twele2016sentinel1}, usually after speckle filtering~\cite{lee1980speckle}. CNNs
+outperform such rules~\cite{bereczky2022sentinel1}, mostly with U-Net-like networks~\cite{ronneberger2015unet}.
+Sen1Floods11~\cite{bonafilia2020sen1floods11} is the common benchmark; Kuro Siwo~\cite{bountos2024kurosiwo} is a larger
+SAR data set. Small models have also been designed to run on board satellites~\cite{mateo2021towards}.
+\textbf{Geospatial foundation models.} Prithvi-EO-2.0~\cite{szwarcman2026prithvi} (optical) and
+TerraMind~\cite{jakubik2025terramind} (multi-modal) are pretrained on global archives and fine-tuned per task.
+\textbf{Cross-modal distillation.} Supervision transfer between image modalities was introduced
+in~\cite{gupta2016cross} and builds on soft targets~\cite{hinton2015distilling}. For water mapping, prior work uses a CNN
+teacher on optical and SAR images~\cite{garg2023crossmodal}, attention-aligned SAR students~\cite{zhu2025efficient},
+multi-task fusion~\cite{talreja2026flora} and foundation-model
+teachers~\cite{said2026generalised,schmalstieg2026distilling}. Table~\ref{tab:prior} compares the two closest works.
+\textbf{Uncertainty and calibration.} Temperature scaling~\cite{guo2017calibration}, expected calibration
+error~\cite{naeini2015obtaining} and MC dropout~\cite{gal2016dropout}.
+\textbf{Efficient networks.} MobileNetV3~\cite{howard2019mobilenetv3}, SegFormer~\cite{xie2021segformer} and integer
+quantisation~\cite{jacob2018quantization}.
+
+\begin{table}[t]\centering
+\caption{Closest prior work, as reported by its authors, on the Sen1Floods11 test split (water IoU). Training data and
+resolution differ, so this is context and not a controlled comparison.}
+\label{tab:prior}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+ & Ours & Garg et al.~\cite{garg2023crossmodal} & Schmalstieg et al.~\cite{schmalstieg2026distilling} \\
+\midrule
+Student input & SAR & SAR & optical \\
+Teacher & Prithvi 300\,M & DeepLab v3+ & Prithvi 300\,M \\
+Teacher IoU & 0.813 & 0.793 & 0.817 \\
+Teacher-labelled images & 1{,}000 / 3{,}993 & $\approx$27{,}600 & 2{,}500 \\
+Student without teacher & 0.668 & 0.676 & 0.748 \\
+Student with teacher & 0.679 / 0.701 & 0.719 & 0.785 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Method}
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{pipeline.pdf}
+\caption{Pipeline. The optical teacher and cloud detector are used only during training; inference uses SAR only.}
+\label{fig:pipeline}\end{figure*}
+
+\textbf{F1 SAR-aware input.} Channels VV, VH and VV$-$VH (dB), each clipped to its train-split [p1,\,p99] and
+standardised; during training a common offset $\sim\mathcal{U}(-1,1)$\,dB is added to VV and VH (VV$-$VH unchanged).
+\textbf{F2 pretraining.} ImageNet-initialised encoder in a U-Net.
+\textbf{F3 reliability-weighted KD.} The teacher's water probability $p_t$ is stored per pixel. With
+$z_t=\operatorname{logit}(p_t)$, $q_t=\sigma(z_t/\tau)$ and student logit $z_s$,
+\begin{align}
+\mathcal{L}_{kd}&=\tau^2\,\frac{\sum_i w_i m_i\,[\mathrm{BCE}(\sigma(z_{s,i}/\tau),q_{t,i})-H(q_{t,i})]}{\sum_i w_i m_i},\\
+w_i&=c_{t,i}^{\gamma}\,(1-\kappa_i)\,v_i,
+\end{align}
+where $c_t=|2p_t-1|$ is teacher confidence, $\kappa$ the s2cloudless~\cite{zupanc2017s2cloudless} cloud probability,
+$v$ marks valid optical pixels and $m$ valid SAR pixels. Subtracting the constant $H(q_t)$ makes the loss zero at
+agreement without changing gradients. Each batch holds equal numbers of labelled and weak chips.
+\textbf{F4 imbalance-aware supervision.} $\mathcal{L}_{sup}=$ Dice~\cite{milletari2016vnet} + Focal ($\alpha{=}0.75,\gamma_f{=}2$)~\cite{lin2017focal};
+total loss $\mathcal{L}=\mathcal{L}_{sup}+\lambda\mathcal{L}_{kd}$.
+\textbf{F5 calibration and uncertainty.} A single temperature $T$ is fitted on validation by minimising NLL. Dropout2d
+($p{=}0.1$) precedes the linear $3{\times}3$ head $h(f)=\sum_c K_c+b$ with $K_c=W_c\star f_c$; therefore a dropout
+sample with channel mask $m$ equals $\sum_c m_cK_c/(1-p)+b$ \emph{exactly}, and 20 MC samples need one backbone pass.
+\textbf{F6 compression.} ONNX export with $T$ folded into the graph; static INT8 (QDQ, per-channel weights) calibrated
+on 64 train chips.
+
+\section{Experimental Setup}
+\textbf{Data.} Sen1Floods11 hand-labelled splits (252/89/90 chips; Bolivia, 15 chips, held out as an unseen event) and
+1{,}000 weak chips selected after removing Bolivia and every chip whose footprint intersects a validation, test or
+Bolivia chip (Table~\ref{tab:t1_dataset}); a post-hoc variant (FULL\_WEAK4K) uses all 3{,}993 chips that survive the
+same filter. \textbf{Outside the benchmark.} Sixteen floods from 2021--2026 (Table~\ref{tab:t9_external}) on
+$30.7\times30.7$\,km boxes, scored against a Sentinel-2 water index (MNDWI~\cite{xu2006mndwi}) from the same day to three
+days apart on cloud-free pixels, twelve of them added last, with dates fixed by data availability before any model was run (one pair was replaced later because its radar and optical data did not overlap); and five boxes without a flood, where water predicted on land that the
+JRC archive~\cite{pekel2016high} maps as dry counts as a false alarm. Their radar comes from a different processing chain (terrain-corrected
+$\gamma^0$, converted with a fixed angle). \textbf{Training.} AdamW, 3-epoch warm-up + cosine, 80 epochs with patience
+15, batch 16 at $256^2$ crops, flips/rot90, mixed precision; model selection on validation water IoU; seeds 0--2.
+Hyper-parameters were swept one at a time on validation ($\lambda\in\{0.5,1,2\}$, $\gamma\in\{0.5,1,2\}$,
+$\tau\in\{1,2,4\}$) and frozen at $\lambda{=}2,\gamma{=}1,\tau{=}2$ before any test evaluation. The studies marked
+\emph{follow-up} were run after the test and Bolivia scores had been seen; they are reported apart and chose nothing on
+those splits.
+\textbf{Metrics.} Pooled water IoU over valid pixels (main), F1, ECE (15 bins), 95\% chip-bootstrap CIs, Wilcoxon
+signed-rank tests on per-chip IoU. \textbf{Hardware.} RTX 5070 Laptop (8\,GB) for training; CPU benchmark on an AMD
+Ryzen 9 9955HX.
+
+\section{Results}
+\begin{figure*}[t]\centering\includegraphics[width=0.6\textwidth]{qualitative.pdf}
+\caption{Qualitative results (test and Bolivia).}\label{fig:qual}\end{figure*}
+\input{../results/tables/t2_comparison.tex}
+\input{../results/tables/t3_ablation.tex}
+\input{../results/tables/t4_calibration.tex}
+\input{../results/tables/t5_compression.tex}
+\input{../results/tables/t7_label_efficiency.tex}
+\input{../results/tables/t14_budget.tex}
+\input{../results/tables/t9_external.tex}
+
+\textbf{Distillation.} With all 252 hand-labelled chips, distillation (FULL) beats the same student without it
+(NO\_F3) by $+1.0$ IoU points on test and $+2.4$ on Bolivia (Table~\ref{tab:t3_ablation}); the direction holds for
+the mean over seeds, but the per-chip Wilcoxon tests are not significant ($p=0.74$ and $0.10$), so we regard the
+full-label gain as small. The picture changes when labels are scarce (Table~\ref{tab:t7_label_efficiency}): with 25\,\%
+of the hand chips, distillation adds $+9.7$ points on Bolivia (0.676 vs.\ 0.579), with 50\,\% $+1.7$ on test and $+3.3$
+on Bolivia. Teacher soft labels are better distillation targets than the S2 water-index labels that ship with the
+dataset (WEAK\_INDEX: $-2.0$ points on Bolivia, $p=0.039$). Fig.~\ref{fig:curves} shows the training curves and
+Fig.~\ref{fig:cm} the pixel confusion on test. Using all 3{,}993 weak chips instead of 1{,}000
+(FULL\_WEAK4K, chosen after seeing test results and therefore reported only as an extra row) raises test IoU to
+$0.689\pm0.001$ with a much smaller seed spread, leaves Bolivia unchanged, and scores lower on validation, so it was not
+adopted as the main model.
+
+\textbf{Training length (follow-up).} The number of steps per epoch was set by the 252 hand chips, so a run saw each of
+the 3{,}993 weak chips only about five times. Table~\ref{tab:t14_budget} multiplies the steps per epoch and changes
+nothing else. Per chip on test (Wilcoxon), four times more steps help the distilled students ($+1.9$ points with 1{,}000
+weak chips, $p=0.0003$; $+1.8$ with 3{,}993, $p<10^{-5}$) but not the student without a teacher ($+0.5$, $p=0.21$). At
+this training length distillation is worth $+1.9$ ($p=0.0015$) and $+2.5$ points ($p=0.0002$), which also survives a Holm correction
+over the 16 tests of this study. Four times more teacher-labelled chips add nothing significant ($+0.5$, $p=0.60$), and
+eight times more steps are not better than four. On Bolivia the picture is mixed: the best mean (0.693) belongs to 1{,}000 weak chips, and
+the 3{,}993-chip students drop to 0.66 when trained longer.
+
+\textbf{What did not help.} Uniform KD weights match the reliability-weighted loss (F3\_UNIFORM: $+0.5$ test, $+2.3$
+Bolivia, both n.s.), and the label-calibrated cloud term does not help either. With a teacher this accurate (0.81 test
+IoU), down-weighting its uncertain pixels mostly removes useful signal near water edges. The SAR encoding (F1) is
+neutral. Validation and test disagree for two features: dropping ImageNet initialisation (F2) costs 6.8 validation
+points and 2.7 on Bolivia but gains 0.5 on test, and replacing Dice+focal with BCE (F4) costs 0.8 validation points but
+gains 0.6 on test (per-chip $p<0.001$ for both test gains, which are small but consistent over the 90 chips). Because
+every design choice was fixed on validation, FULL keeps both features; the disagreement shows how thin the margins
+between variants are. Most ablation differences lie within one seed standard deviation, which on Bolivia (15 chips)
+reaches 3--5 points.
+
+\textbf{Comparison.} The 6.7\,M student is on par with a supervised 24.4\,M U-Net-ResNet-34 (0.679/0.681 vs.\
+0.681/0.679)~\cite{he2016resnet} at 1.6$\times$ lower CPU latency, and the same recipe with a ResNet-34 student reaches 0.691/0.691
+(Table~\ref{tab:t2_comparison}). The SAR foundation model TerraMind-tiny, fine-tuned on the same chips, is competitive on
+test (0.673) but drops to 0.445 on Bolivia, while SegFormer-B0 generalises well to Bolivia (0.709) but is weaker on test
+(0.663). The dataset's own Otsu labels remain a strong training-free baseline on Bolivia (0.718). The optical teacher
+reaches 0.813 on test but only 0.677 on Bolivia, where clouds and haze lower its recall (0.70); on Bolivia the radar
+student (recall 0.84) matches or exceeds it. Note that test pixels under cloud are unlabelled in Sen1Floods11, so the
+benchmark cannot reward a SAR model for seeing through cloud.
+
+\textbf{Calibration and uncertainty.} Distilled students need almost no temperature scaling: fitted temperatures are
+$T=1.04$ (FULL) vs.\ $1.71$ (NO\_F3), $1.66$ (U-Net-R34) and $1.53$ (SegFormer), and raw test ECE is 1.8\,\% vs.\
+3.4--3.7\,\% (Table~\ref{tab:t4_calibration}). Temperature scaling brings all models to 1.4--2.1\,\%. The
+low ECE is dominated by easy pixels, however: 96\,\% of the test pixels of the deployed network lie below 0.1 or above 0.9. In
+between it stays overconfident (stated 0.70, observed 0.51; Fig.~\ref{fig:rel}), a shape that one temperature cannot correct. Exact single-pass
+MC-dropout uncertainty separates errors from correct pixels with AUROC 0.87 (test) and 0.91 (Bolivia), and
+risk--coverage curves (Fig.~\ref{fig:rc}) show error falling steadily as uncertain pixels are rejected.
+
+\textbf{Compression.} The deployed model is the follow-up run with the best INT8 \emph{validation} IoU
+(3,993 weak chips, 8$\times$ optimiser steps, seed 0; selected on validation only). Static INT8 with min--max
+calibration loses 4.1 validation points and entropy calibration 6.0; percentile (99.9) calibration, selected on
+validation, loses 0.13 (Table~\ref{tab:t5_compression}). The INT8 model is 6.9\,MB (3.7$\times$ smaller than FP32) and
+runs in 150\,ms on one CPU core vs.\ 239\,ms for FP32; with all cores FP32 is faster (38 vs.\ 72\,ms), because ONNX
+Runtime's quantise/dequantise nodes parallelise poorly. On test and Bolivia the INT8 model scores 0.706 and 0.688,
+within the bootstrap noise of its FP32 source (0.702, 0.676).
+
+\textbf{New floods and look-alikes.} On 16 recent floods the deployed model reaches a mean IoU of 0.621
+(Table~\ref{tab:t9_external}), against 0.758 for the optical teacher and 0.447 for a $-18$\,dB VV threshold. The teacher
+wins at 14 sites ($p=0.025$) and fails where water is turbid (Kherson) or the sky hazy (Lower Sinu). The first four floods
+we tested had suggested a tie (0.827 vs.\ 0.821), which the twelve added later did not confirm (0.552 vs.\ 0.738). The
+student mostly misses water (recall 0.69, precision 0.88): wind-roughened, shallow or vegetated water is not dark. With
+four times more steps distillation adds 4.3 points and helps at 12 of 16 floods (three-seed means; Wilcoxon, Holm-corrected over six
+comparisons, $p=0.005$), because longer training alone costs the student without a teacher 4.4 points (worse at all 16, $p<0.001$); at the original length the gain is
+0.5 points (n.s.). The recipe with the best validation score, which we deploy, is 5.7 points worse on these floods than the
+simpler FULL ($p<0.001$): validation on one benchmark did not select the model that generalises best. Where there is no flood, the model fails on surfaces that look like calm water: it maps
+96--100\,\% of two dune fields and 18\,\% of a melting-snow scene as water, but only 2.9\,\% in the Himalaya and 0.6\,\% in Delhi.
+Uncertainty catches little of the dune error: 15\,\% and 0\,\% of these pixels are less than 80\,\% confident. Training with
+42 desert and snow chips alone taught a shortcut and lost the Valencia flood (IoU 0.06); adding 28 water chips from the
+same radar source removed it and cut the dune error to at most 0.7\,\%, at a cost of 1--8 points on the first four floods.
+
+\textbf{Adding an optical image.} Radar alone stays weak on new floods, so we trained the same U-Net on six Sentinel-2 bands with the
+same teacher, adding chips from the 16 floods above. Four-fold cross-validation over these floods chose the rule: the optical
+network decides where the scene classification shows clear ground, the radar network (now FULL, seed 0) elsewhere; averaging the
+two did not help. We froze models, rule and threshold and scored 18 other floods of 2022--2025 once. Radar plus optical reaches
+a mean IoU of 0.788 (95\,\% bootstrap interval 0.67--0.89; 95.5\,\% of pixels correct; above 0.75 at 14 floods), radar only 0.467, the teacher 0.725.
+The choice of FULL over the first deployed model made no difference there (0.467 vs.\ 0.490, $p=0.26$). The reference is a water
+index of the same image and favours optical models; on expert labels the pair scores 0.828 on test and 0.768 on Bolivia (radar only
+0.701 and 0.712). With a clear image the false water on the dunes disappears, but the optical network maps 84\,\% of snow
+pixels as water, so after the final test we assigned snow pixels to the radar network (at most 0.35\,\% of any scored box).
+
+\textbf{Limitations.} Three seeds and a 15-chip unseen event give wide intervals; one held-out event and 16 floods with an
+approximate reference (cloud shadow counted as water at Tejo, flooding under plants missed at Bentiu) cannot establish general cross-event robustness; the follow-up studies were run after the test scores
+were known; an optical CNN teacher was not tested, so we cannot say that a foundation model is needed; the benchmark's cloud masking hides the setting where SAR matters most; and the
+teacher was itself fine-tuned on Sen1Floods11 training chips, so its knowledge is in-distribution for test.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{curves_full_vs_nof3.pdf}
+\caption{Training losses and validation IoU with (FULL) and without distillation (NO\_F3), three seeds.}\label{fig:curves}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{confusion_test.pdf}
+\caption{Pixel confusion of the distilled student (FULL) on test, pooled over three seeds.}\label{fig:cm}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{reliability_diagram.pdf}
+\caption{Reliability diagrams before/after temperature scaling.}\label{fig:rel}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{risk_coverage.pdf}
+\caption{Risk--coverage of MC-dropout uncertainty.}\label{fig:rc}\end{figure}
+
+\section{Conclusion}
+A tiny SAR-only segmenter distilled from an optical foundation model is accurate enough to match a
+3.6$\times$ larger supervised network, has a low average calibration error without post-hoc scaling, provides cheap exact MC-dropout
+uncertainty, and runs in INT8 on a CPU. Distillation pays off mostly where it is needed in practice: few hand labels
+and a flood event unlike the training data. With all labels it needs longer training to give a significant gain, on the benchmark and on new floods alike. Uniform
+distillation is as good as confidence- and cloud-weighted distillation, so practitioners can skip the weighting. On new floods radar alone is weak, and
+a clear optical image, read by an equally small network, brings most of the accuracy. Deserts
+and melting snow remain a failure case of radar-only mapping and should be checked against an image of a normal day. Code,
+configurations, a notebook and a demo application accompany this paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\appendix
+\input{../results/tables/t1_dataset.tex}
+\input{../results/tables/t6_hparams.tex}
+\end{document}

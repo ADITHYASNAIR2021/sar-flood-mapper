@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Training-length study (follow-up, 3 seeds): longer training pays off only with distillation.}
+\label{tab:t14_budget}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Run & Teacher-labelled chips & Training length & Valid IoU & Test IoU & Bolivia IoU \\
+\midrule
+NO\_F3 & 0 & 1$\times$ & 0.702 $\pm$ 0.012 & 0.668 $\pm$ 0.011 & 0.656 $\pm$ 0.015 \\
+NO\_F3\_S4 & 0 & 4$\times$ & 0.713 $\pm$ 0.003 & 0.681 $\pm$ 0.006 & 0.636 $\pm$ 0.041 \\
+FULL & 1,000 & 1$\times$ & 0.725 $\pm$ 0.001 & 0.679 $\pm$ 0.013 & 0.681 $\pm$ 0.028 \\
+FULL\_S4 & 1,000 & 4$\times$ & 0.730 $\pm$ 0.003 & 0.685 $\pm$ 0.003 & 0.693 $\pm$ 0.039 \\
+FULL\_WEAK4K & 3,993 & 1$\times$ & 0.720 $\pm$ 0.002 & 0.689 $\pm$ 0.001 & 0.681 $\pm$ 0.029 \\
+FULL\_WEAK4K\_S4 & 3,993 & 4$\times$ & 0.727 $\pm$ 0.001 & 0.701 $\pm$ 0.006 & 0.664 $\pm$ 0.015 \\
+FULL\_WEAK4K\_S8 & 3,993 & 8$\times$ & 0.731 $\pm$ 0.001 & 0.701 $\pm$ 0.012 & 0.659 $\pm$ 0.032 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

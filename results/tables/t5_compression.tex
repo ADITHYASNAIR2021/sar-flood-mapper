@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Deployed student as FP32 / FP16 / INT8 ONNX on CPU (one 512 x 512 chip).}
+\label{tab:t5_compression}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Precision & Size (MB) & Test IoU & Bolivia IoU & Test ECE (\%) & 1 core: median / p90 (ms) & All cores: median / p90 (ms) \\
+\midrule
+FP32 & 25.5 & 0.7017 & 0.6761 & 1.44 & 239 / 248 & 38 / 39 \\
+FP16 & 12.8 & 0.7018 & 0.6760 & 1.44 & 245 / 257 & 41 / 42 \\
+INT8 & 6.9 & 0.7059 & 0.6881 & 1.27 & 150 / 180 & 72 / 74 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

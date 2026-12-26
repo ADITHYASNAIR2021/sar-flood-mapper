@@ -1,0 +1,5 @@
+inherit: [student_base.yaml]
+run_id: F3_UNIFORM
+features:
+  f3: uniform
+

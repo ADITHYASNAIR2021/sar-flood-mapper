@@ -1,0 +1,5 @@
+inherit: [student_base.yaml]
+run_id: WEAK_INDEX
+kd:
+  weak_source: index
+

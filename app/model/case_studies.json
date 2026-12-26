@@ -1,0 +1,146 @@
+[
+  {
+    "place": "Rufiji, Tanzania",
+    "landscape": "river delta",
+    "date": "2024-05-13",
+    "radar": 0.6967,
+    "both": 0.9091,
+    "both_accuracy": 0.9789
+  },
+  {
+    "place": "Oder / Lewin Brzeski, Poland",
+    "landscape": "farmland + towns",
+    "date": "2024-09-20",
+    "radar": 0.6468,
+    "both": 0.8998,
+    "both_accuracy": 0.9929
+  },
+  {
+    "place": "Petropavl / Ishim River, Kazakhstan",
+    "landscape": "steppe + city",
+    "date": "2024-04-17",
+    "radar": 0.3179,
+    "both": 0.9625,
+    "both_accuracy": 0.988
+  },
+  {
+    "place": "Mopti / Inner Niger Delta, Mali",
+    "landscape": "semi-arid wetland",
+    "date": "2024-10-15",
+    "radar": 0.4183,
+    "both": 0.7732,
+    "both_accuracy": 0.9314
+  },
+  {
+    "place": "Bongor / Logone, Chad",
+    "landscape": "savanna floodplain",
+    "date": "2024-10-30",
+    "radar": 0.4684,
+    "both": 0.6864,
+    "both_accuracy": 0.9745
+  },
+  {
+    "place": "Taree / Manning River, Australia",
+    "landscape": "coast + farmland",
+    "date": "2025-05-26",
+    "radar": 0.3217,
+    "both": 0.6153,
+    "both_accuracy": 0.9991
+  },
+  {
+    "place": "Huarong / Dongting Lake, China",
+    "landscape": "rice fields + lakes",
+    "date": "2024-07-28",
+    "radar": 0.1323,
+    "both": 0.9418,
+    "both_accuracy": 0.9798
+  },
+  {
+    "place": "Ingham, Queensland, Australia",
+    "landscape": "tropical farmland",
+    "date": "2025-02-03",
+    "radar": 0.447,
+    "both": 0.7587,
+    "both_accuracy": 0.9701
+  },
+  {
+    "place": "Bago, Myanmar",
+    "landscape": "rice fields",
+    "date": "2024-09-28",
+    "radar": 0.7981,
+    "both": 0.905,
+    "both_accuracy": 0.9797
+  },
+  {
+    "place": "Ayutthaya, Thailand",
+    "landscape": "rice fields + city",
+    "date": "2022-10-11",
+    "radar": 0.7037,
+    "both": 0.8761,
+    "both_accuracy": 0.9487
+  },
+  {
+    "place": "Fitzroy Crossing, Australia",
+    "landscape": "savanna",
+    "date": "2023-01-11",
+    "radar": 0.0365,
+    "both": 0.3445,
+    "both_accuracy": 0.9305
+  },
+  {
+    "place": "Bahia Blanca, Argentina",
+    "landscape": "coast + city",
+    "date": "2025-03-15",
+    "radar": 0.4479,
+    "both": 0.9714,
+    "both_accuracy": 0.9958
+  },
+  {
+    "place": "Tulare Lake, California, USA",
+    "landscape": "irrigated farmland",
+    "date": "2023-05-25",
+    "radar": 0.1998,
+    "both": 0.9793,
+    "both_accuracy": 0.994
+  },
+  {
+    "place": "Trinidad / Beni, Bolivia",
+    "landscape": "tropical savanna",
+    "date": "2025-04-16",
+    "radar": 0.6064,
+    "both": 0.7765,
+    "both_accuracy": 0.9577
+  },
+  {
+    "place": "Lower Shire, Malawi (Cyclone Freddy)",
+    "landscape": "wetland + farmland",
+    "date": "2023-03-22",
+    "radar": 0.7428,
+    "both": 0.9518,
+    "both_accuracy": 0.9919
+  },
+  {
+    "place": "Ohio / Wabash River, USA",
+    "landscape": "farmland",
+    "date": "2025-04-16",
+    "radar": 0.8072,
+    "both": 0.9641,
+    "both_accuracy": 0.9842
+  },
+  {
+    "place": "Kosi, Bihar, India",
+    "landscape": "farmland",
+    "date": "2024-10-09",
+    "radar": 0.1005,
+    "both": 0.055,
+    "both_accuracy": 0.6784
+  },
+  {
+    "place": "Mekong, Cambodia",
+    "landscape": "rice fields + wetland",
+    "date": "2022-10-12",
+    "radar": 0.5164,
+    "both": 0.8201,
+    "both_accuracy": 0.9163
+  }
+]

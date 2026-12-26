@@ -1,0 +1,19 @@
+{
+  "input": "Spain_7370579_S1Hand.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 4.976800525668104,
+  "observed_km2": 20.48934254170838,
+  "water_pct_of_observed": 24.289703369140625,
+  "unsure_below": 0.8,
+  "unsure_km2": 2.1513715876027035,
+  "unsure_pct": 10.499954223632812,
+  "confident_water_km2": 3.89865267173925,
+  "mean_uncertainty": 0.2903900444507599,
+  "centre_lat_lon": [
+    38.10582,
+    -0.7589
+  ],
+  "inference_ms": 430.3614000091329,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

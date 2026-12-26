@@ -1,0 +1,6 @@
+# Training-budget study (docs/DEVIATIONS.md D36): NO_F3 with 4 x the optimiser steps per epoch, so the student sees
+# the teacher-labelled weak chips many more times. Everything else is frozen. Chosen on validation only.
+inherit: [NO_F3.yaml]
+run_id: NO_F3_S4
+train:
+  steps_mult: 4

@@ -1,0 +1,19 @@
+{
+  "input": "stress_alps_snow.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 12.456800000000001,
+  "observed_km2": 26.2144,
+  "water_pct_of_observed": 47.5189208984375,
+  "unsure_below": 0.8,
+  "unsure_km2": 4.341600000000001,
+  "unsure_pct": 16.5618896484375,
+  "confident_water_km2": 10.2977,
+  "mean_uncertainty": 0.386313796043396,
+  "centre_lat_lon": [
+    46.45004,
+    8.05002
+  ],
+  "inference_ms": 457.38579996395856,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

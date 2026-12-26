@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Calibration: ECE before/after temperature scaling and MC-dropout error-detection AUROC.}
+\label{tab:t4_calibration}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Run & T & test ECE raw (\%) & test ECE cal (\%) & test MC AUROC & bolivia ECE raw (\%) & bolivia ECE cal (\%) & bolivia MC AUROC \\
+\midrule
+FULL & 1.038 $\pm$ 0.004 & 1.83 $\pm$ 0.10 & 1.59 $\pm$ 0.09 & 0.872 $\pm$ 0.009 & 2.23 $\pm$ 0.43 & 2.36 $\pm$ 0.41 & 0.911 $\pm$ 0.014 \\
+NO\_F5 & 1.000 $\pm$ 0.000 & 2.09 $\pm$ 0.40 & 2.09 $\pm$ 0.40 & n/a (no dropout) & 2.09 $\pm$ 0.23 & 2.09 $\pm$ 0.23 & n/a (no dropout) \\
+NO\_F3 & 1.708 $\pm$ 0.029 & 3.71 $\pm$ 0.28 & 1.91 $\pm$ 0.06 & 0.845 $\pm$ 0.016 & 4.35 $\pm$ 0.42 & 2.16 $\pm$ 0.13 & 0.905 $\pm$ 0.010 \\
+F3\_UNIFORM & 0.887 $\pm$ 0.012 & 1.62 $\pm$ 0.36 & 1.65 $\pm$ 0.30 & 0.865 $\pm$ 0.018 & 3.43 $\pm$ 1.23 & 2.86 $\pm$ 1.05 & 0.910 $\pm$ 0.011 \\
+FULL\_R34 & 1.092 $\pm$ 0.026 & 1.90 $\pm$ 0.07 & 1.41 $\pm$ 0.25 & 0.864 $\pm$ 0.021 & 2.28 $\pm$ 0.74 & 2.13 $\pm$ 0.52 & 0.909 $\pm$ 0.012 \\
+UNET\_R34\_SUP & 1.658 $\pm$ 0.027 & 3.37 $\pm$ 0.11 & 2.13 $\pm$ 0.64 & 0.849 $\pm$ 0.023 & 3.94 $\pm$ 0.26 & 2.53 $\pm$ 1.29 & 0.888 $\pm$ 0.040 \\
+SEGFORMER\_B0 & 1.529 $\pm$ 0.007 & 3.40 $\pm$ 0.18 & 1.80 $\pm$ 0.25 & 0.877 $\pm$ 0.010 & 3.69 $\pm$ 0.93 & 3.11 $\pm$ 1.80 & 0.908 $\pm$ 0.005 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Comparison with baselines (SAR-only input at inference unless noted).}
+\label{tab:t2_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Method & Input & Seeds & Test water IoU & Bolivia water IoU & Test F1 & Params (M) & CPU ms \\
+\midrule
+Otsu (per chip, VH) & S1 & 1 & 0.2317 & 0.4044 & 0.3762 & 0 & -- \\
+Otsu (global train threshold) & S1 & 1 & 0.4665 & 0.6631 & 0.6362 & 0 & -- \\
+Otsu (dataset S1OtsuLabelHand) & S1 & 1 & 0.5545 & 0.7176 & 0.7134 & 0 & -- \\
+U-Net R34, supervised & S1 & 3 & 0.6806 $\pm$ 0.0036 & 0.6790 $\pm$ 0.0176 & 0.8099 $\pm$ 0.0025 & 24.44 & 51 \\
+SegFormer-B0, supervised & S1 & 3 & 0.6631 $\pm$ 0.0054 & 0.7089 $\pm$ 0.0070 & 0.7974 $\pm$ 0.0039 & 3.71 & 69 \\
+TerraMind-tiny (S1), fine-tuned & S1 & 3 & 0.6725 $\pm$ 0.0065 & 0.4454 $\pm$ 0.0425 & 0.8041 $\pm$ 0.0047 & 12.33 & -- \\
+MobileNetV3 U-Net, no KD & S1 & 3 & 0.6682 $\pm$ 0.0114 & 0.6562 $\pm$ 0.0153 & 0.8011 $\pm$ 0.0082 & 6.69 & 31 \\
+Ours MobileNetV3 U-Net + optical KD (F1--F5) & S1 & 3 & 0.6786 $\pm$ 0.0130 & 0.6805 $\pm$ 0.0282 & 0.8085 $\pm$ 0.0092 & 6.69 & 31 \\
+Ours, ResNet-34 student & S1 & 3 & 0.6907 $\pm$ 0.0068 & 0.6911 $\pm$ 0.0433 & 0.8171 $\pm$ 0.0047 & 24.44 & 51 \\
+Prithvi-EO-2.0 teacher (S2 optical, reference) & S2 & 1 & 0.8135 & 0.6772 & 0.8971 & 300.00 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}

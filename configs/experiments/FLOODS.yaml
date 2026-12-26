@@ -1,0 +1,6 @@
+# Radar student, second generation (docs/DEVIATIONS.md D43): FULL + labelled chips of the 16 floods of 2021-2026
+# (scripts/34_flood_chips.py), which come from the same radar source the app meets in practice.
+inherit: [FULL.yaml]
+run_id: FLOODS
+train:
+  flood_chips: true

@@ -1,0 +1,6 @@
+site,photo_date,clear_pct,snow_pct_of_clear,radar_false_pct,photo_false_pct,app_false_pct,photo_false_pct_on_snow,radar_run,optical_run
+sahara_dunes,2024-02-02,99.45,0.0,99.99,0.0,0.0,,FULL_seed0,OPTICAL_seed0
+taklamakan_dunes,2024-03-26,100.0,0.0,100.0,0.0,0.0,,FULL_seed0,OPTICAL_seed0
+himalaya_khumbu,2023-11-23,99.8,32.77,1.15,37.07,9.99,83.89,FULL_seed0,OPTICAL_seed0
+alps_wet_snow,2024-06-07,34.56,71.32,21.08,60.4,21.25,84.2,FULL_seed0,OPTICAL_seed0
+delhi_city,2024-04-08,100.0,0.0,3.08,0.11,0.11,,FULL_seed0,OPTICAL_seed0

@@ -1,0 +1,6 @@
+# Follow-up Tier 2 (docs/DEVIATIONS.md D24): FULL_WEAK4K with cleaner teacher labels - the optical teacher averaged
+# over 4 flips (scripts/07_teacher_infer.py --tta -> data/teacher_tta). Base for the other Tier-2 runs.
+inherit: [FULL_WEAK4K.yaml]
+run_id: FULL_W4K_TTA
+paths:
+  teacher: data/teacher_tta

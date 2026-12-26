@@ -1,0 +1,5 @@
+{
+  "w": 1.0,
+  "threshold_fused": 0.5,
+  "threshold_radar": 0.5
+}

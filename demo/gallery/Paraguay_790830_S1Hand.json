@@ -1,0 +1,19 @@
+{
+  "input": "Paraguay_790830_S1Hand.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 2.970815237294684,
+  "observed_km2": 23.83270770160595,
+  "water_pct_of_observed": 12.465286254882812,
+  "unsure_below": 0.8,
+  "unsure_km2": 0.3030182448175531,
+  "unsure_pct": 1.2714385986328125,
+  "confident_water_km2": 2.820624376076983,
+  "mean_uncertainty": 0.12801778316497803,
+  "centre_lat_lon": [
+    -23.75577,
+    -57.28521
+  ],
+  "inference_ms": 422.7697000023909,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

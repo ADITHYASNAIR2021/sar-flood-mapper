@@ -1,0 +1,19 @@
+{
+  "input": "stress_sahara_dunes.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 26.2143,
+  "observed_km2": 26.2144,
+  "water_pct_of_observed": 99.99961853027344,
+  "unsure_below": 0.8,
+  "unsure_km2": 0.0032,
+  "unsure_pct": 0.01220703125,
+  "confident_water_km2": 26.2112,
+  "mean_uncertainty": 0.11697706580162048,
+  "centre_lat_lon": [
+    30.79997,
+    7.80002
+  ],
+  "inference_ms": 461.4152000285685,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

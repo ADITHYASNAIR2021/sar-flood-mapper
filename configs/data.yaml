@@ -1,0 +1,33 @@
+# Data paths, splits and channel choices (spec Section 6). All paths relative to repo root.
+paths:
+  raw: data/raw
+  splits: data/splits
+  processed: data/processed
+  teacher: data/teacher
+  stats: data/stats.json
+  weak_selected: data/splits/weak_selected.csv
+  results: results
+  runs: runs
+
+data:
+  chip_size: 512
+  s1_bands: [VV, VH]                # verified band order, see docs/DATA_CARD.md
+  s2_teacher_indices: [1, 2, 3, 8, 11, 12]   # B02,B03,B04,B8A,B11,B12 of the 13-band S2 stack
+  s2_scale: 0.0001                  # DN -> reflectance (teacher config constant_scale)
+  num_workers: 4
+
+weak:
+  n_chips: 1000
+  seed: 42
+  exclude_events: [Bolivia]
+  overlap_buffer_m: 0.0            # extra margin around held-out footprints (metres)
+
+teacher:
+  hf_repo: ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL-Sen1Floods11
+  revision: 91ce9d38086a80b078a192b374df758b8855b732
+  water_class: 1
+  confidence: margin              # margin = |2p-1| | entropy = 1 - H(p)/ln2
+
+cloud:
+  method: s2cloudless             # s2cloudless | heuristic
+  downsample: 4

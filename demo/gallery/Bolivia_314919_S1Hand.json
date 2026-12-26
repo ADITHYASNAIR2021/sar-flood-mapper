@@ -1,0 +1,19 @@
+{
+  "input": "Bolivia_314919_S1Hand.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 10.991162351621956,
+  "observed_km2": 25.22912738173432,
+  "water_pct_of_observed": 43.56536865234375,
+  "unsure_below": 0.8,
+  "unsure_km2": 2.7403799936962243,
+  "unsure_pct": 10.861968994140625,
+  "confident_water_km2": 9.779770802115236,
+  "mean_uncertainty": 0.31293389201164246,
+  "centre_lat_lon": [
+    -14.32705,
+    -65.10414
+  ],
+  "inference_ms": 404.4690000009723,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

@@ -1,0 +1,9 @@
+tag,overrides,best_val_water_iou,best_epoch
+lam2,kd.lambda=2.0,0.7255100088724579,46
+tau1,kd.tau=1.0,0.7212630373003276,55
+default,-,0.7199307336735506,36
+gam0.5,kd.gamma=0.5,0.7132050074665139,36
+tau4,kd.tau=4.0,0.7127161188538272,47
+gam2,kd.gamma=2.0,0.7071225912804285,36
+cloudcal,kd.cloud_calibration=label,0.6933159831814556,17
+lam0.5,kd.lambda=0.5,0.6854296106553247,17

@@ -1,0 +1,6 @@
+split,chips,n_labelled,water_pct,s1_nan_pct,label_nodata_pct,events
+bolivia,15,2867815,15.86,10.33,27.07,1
+test,90,20517367,12.51,2.38,13.04,10
+train,252,57303407,9.51,2.01,13.26,10
+valid,89,20294725,11.03,0.94,13.01,10
+"weak (selected, unlabelled)",1000,0,,,,11

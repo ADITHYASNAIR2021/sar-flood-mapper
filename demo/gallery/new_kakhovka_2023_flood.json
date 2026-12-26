@@ -1,0 +1,22 @@
+{
+  "input": "new_kakhovka_2023_flood.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 21.9612,
+  "observed_km2": 26.2144,
+  "water_pct_of_observed": 83.77532958984375,
+  "unsure_below": 0.8,
+  "unsure_km2": 2.1205000000000003,
+  "unsure_pct": 8.089065551757812,
+  "confident_water_km2": 20.747700000000002,
+  "mean_uncertainty": 0.24768874049186707,
+  "before_water_km2": 1.4276,
+  "new_flood_km2": 20.5336,
+  "receded_km2": 0.0,
+  "centre_lat_lon": [
+    46.6199,
+    32.66655
+  ],
+  "inference_ms": 380.6446999660693,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

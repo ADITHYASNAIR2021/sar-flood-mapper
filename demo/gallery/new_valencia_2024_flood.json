@@ -1,0 +1,22 @@
+{
+  "input": "new_valencia_2024_flood.tif",
+  "threshold": 0.5,
+  "mc_samples": 20,
+  "water_km2": 20.628,
+  "observed_km2": 26.2144,
+  "water_pct_of_observed": 78.6895751953125,
+  "unsure_below": 0.8,
+  "unsure_km2": 1.864,
+  "unsure_pct": 7.110595703125,
+  "confident_water_km2": 19.5993,
+  "mean_uncertainty": 0.2612590193748474,
+  "before_water_km2": 1.7853,
+  "new_flood_km2": 18.8591,
+  "receded_km2": 0.0164,
+  "centre_lat_lon": [
+    39.28647,
+    -0.34416
+  ],
+  "inference_ms": 341.9550000107847,
+  "disclaimer": "Research prototype. Not for operational flood decisions."
+}

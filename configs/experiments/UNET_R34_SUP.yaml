@@ -1,0 +1,8 @@
+inherit: [student_base.yaml]
+# Supervised U-Net ResNet-34 baseline (F3 off, F1/F2/F4 on)
+run_id: UNET_R34_SUP
+model:
+  encoder: resnet34
+features:
+  f3: 'off'
+

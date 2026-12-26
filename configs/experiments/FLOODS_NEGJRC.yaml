@@ -1,0 +1,5 @@
+# FLOODS + the desert / snow negatives and the JRC coast and lake chips of FULL_NEGJRC (scripts/28_fetch_negatives.py).
+inherit: [FULL_NEGJRC.yaml]
+run_id: FLOODS_NEGJRC
+train:
+  flood_chips: true

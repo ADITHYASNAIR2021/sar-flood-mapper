@@ -1,0 +1,5 @@
+inherit: [student_base.yaml]
+run_id: NO_F3
+features:
+  f3: 'off'
+
